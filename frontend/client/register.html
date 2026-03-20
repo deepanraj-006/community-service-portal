@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Client Registration – Community Service Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      padding: 20px;
+    }
+
+    .register-card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+      padding: 40px 35px;
+    }
+
+    .logo-circle {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.5rem;
+      box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-bottom: 30px;
+    }
+
+    .register-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .form-label i {
+      color: #3b82f6;
+      font-size: 0.9rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: all 0.2s ease;
+      background: #f8fafc;
+    }
+
+    .form-input:focus {
+      border-color: #3b82f6;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .btn-register {
+      margin-top: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-register:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-register:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .login-link {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #64748b;
+    }
+
+    .login-link a {
+      color: #2563eb;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .login-link a:hover {
+      color: #1e40af;
+      text-decoration: underline;
+    }
+
+    .error-message {
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .success-message {
+      background: #dcfce7;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .role-badge {
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #475569;
+      border: 1px dashed #94a3b8;
+    }
+
+    .role-badge i {
+      color: #3b82f6;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-card">
+    <!-- Logo - Large size for register page -->
+    <div style="width: 250px; height: 160px; margin: 0 auto 20px;">
+      <img src="../images/logo.png" alt="CS" style="width: 100%; height: 100%; object-fit: contain;">
+    </div>
+    <h1 class="page-title">Client Registration</h1>
+    <p class="page-subtitle">Create your client account</p>
+
+    <div class="role-badge">
+      <i class="fas fa-user"></i> Registering as <strong>Client</strong>
+    </div>
+
+    <div class="error-message" id="errorMessage">
+      <i class="fas fa-exclamation-circle"></i>
+      <span id="errorText"></span>
+    </div>
+
+    <div class="success-message" id="successMessage">
+      <i class="fas fa-check-circle"></i>
+      <span id="successText"></span>
+    </div>
+
+    <form class="register-form" id="clientRegisterForm">
+      <div class="form-group">
+        <label class="form-label"><i class="fas fa-user"></i> Full Name *</label>
+        <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label"><i class="fas fa-envelope"></i> Email Address *</label>
+        <input type="email" id="email" class="form-input" placeholder="you@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label"><i class="fas fa-phone"></i> Phone Number *</label>
+        <input type="tel" id="phone" class="form-input" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label"><i class="fas fa-lock"></i> Password *</label>
+        <input type="password" id="password" class="form-input" placeholder="Min 6 characters" minlength="6" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label"><i class="fas fa-lock"></i> Confirm Password *</label>
+        <input type="password" id="confirmPassword" class="form-input" placeholder="Re-enter password" required>
+      </div>
+
+      <button type="submit" class="btn-register" id="registerBtn">
+        <span>Register as Client</span>
+      </button>
+    </form>
+
+    <p class="login-link">
+      Already have an account? <a href="login.html">Login here</a>
+    </p>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+
+    document.getElementById('clientRegisterForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirmPassword').value;
+
+      const errorMsg = document.getElementById('errorMessage');
+      const errorText = document.getElementById('errorText');
+      const successMsg = document.getElementById('successMessage');
+      const successText = document.getElementById('successText');
+      const registerBtn = document.getElementById('registerBtn');
+
+      errorMsg.style.display = 'none';
+      successMsg.style.display = 'none';
+
+      // Validate passwords match
+      if (password !== confirm) {
+        errorText.textContent = 'Passwords do not match';
+        errorMsg.style.display = 'flex';
+        return;
+      }
+
+      // Validate phone number
+      if (!/^\d{10}$/.test(phone)) {
+        errorText.textContent = 'Please enter a valid 10-digit phone number';
+        errorMsg.style.display = 'flex';
+        return;
+      }
+
+      registerBtn.disabled = true;
+      registerBtn.innerHTML = '<span class="spinner"></span> Registering...';
+
+      try {
+        const response = await fetch(`${API_URL}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, phone, password })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          // Store token and user
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('user', JSON.stringify(data.user));
+          
+          successText.textContent = '✅ Registration successful!';
+          successMsg.style.display = 'flex';
+          
+          setTimeout(() => {
+            window.location.href = 'home.html';
+          }, 1500);
+        } else {
+          errorText.textContent = data.message || 'Registration failed';
+          errorMsg.style.display = 'flex';
+          registerBtn.disabled = false;
+          registerBtn.innerHTML = 'Register as Client';
+        }
+      } catch (error) {
+        errorText.textContent = 'Network error. Please try again.';
+        errorMsg.style.display = 'flex';
+        registerBtn.disabled = false;
+        registerBtn.innerHTML = 'Register as Client';
+      }
+    });
+  </script>
+</body>
+</html>

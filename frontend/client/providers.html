@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service Providers – Community Service Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; }
+        
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; height: 70px; background: white;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 100;
+        }
+        .nav-left { display: flex; align-items: center; gap: 12px; }
+        .logo {
+            width: 40px; height: 40px; background: linear-gradient(135deg, #1e40af, #3b82f6);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700;
+        }
+        .nav-title { font-weight: 600; color: #1e293b; }
+        .nav-links { display: flex; align-items: center; gap: 30px; }
+        .nav-link { color: #64748b; text-decoration: none; font-weight: 500; }
+        .nav-link:hover, .nav-link.active { color: #1e40af; }
+
+        .profile-container { position: relative; display: inline-block; }
+        .profile-btn {
+            display: flex; align-items: center; gap: 8px; background: #f1f5f9;
+            border: none; padding: 6px 16px 6px 12px; border-radius: 999px;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .profile-btn:hover { background: #e2e8f0; }
+        .profile-avatar {
+            width: 32px; height: 32px; background: linear-gradient(135deg, #1e40af, #3b82f6);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 600; font-size: 0.9rem;
+        }
+        .profile-name { font-weight: 500; color: #0f172a; font-size: 0.9rem; }
+
+        .profile-dropdown {
+            position: absolute; top: 50px; right: 0; background: white; border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 200px; display: none; z-index: 1000;
+        }
+        .profile-dropdown.show { display: block; }
+        .dropdown-item {
+            padding: 12px 16px; display: flex; align-items: center; gap: 10px;
+            color: #475569; font-size: 0.9rem; cursor: pointer;
+        }
+        .dropdown-item:hover { background: #f1f5f9; }
+        .dropdown-divider { height: 1px; background: #e2e8f0; margin: 4px 0; }
+        .logout-item { color: #ef4444; }
+
+        .btn-google {
+            display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px;
+            background: white; color: #3c4043; border: 1px solid #dadce0;
+            border-radius: 999px; cursor: pointer; text-decoration: none;
+        }
+
+        .main-content { max-width: 1200px; margin: 90px auto 40px; padding: 0 20px; }
+        .page-header { margin-bottom: 30px; }
+        .category-badge {
+            display: inline-block; padding: 5px 15px; background: #e0f2fe;
+            color: #0369a1; border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .page-title { font-size: 2rem; color: #1e293b; margin-bottom: 10px; }
+        .page-subtitle { color: #64748b; }
+
+        .providers-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .provider-card {
+            background: white; border-radius: 16px; padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: all 0.3s;
+        }
+        .provider-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(30,64,175,0.15); }
+        .provider-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .provider-avatar {
+            width: 60px; height: 60px; background: linear-gradient(135deg, #1e40af, #3b82f6);
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.5rem; font-weight: 600;
+        }
+        .provider-info h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .provider-location { color: #64748b; font-size: 0.9rem; }
+        .provider-location i { margin-right: 5px; }
+
+        .provider-details {
+            margin: 15px 0; padding: 10px 0; border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .detail-item { display: flex; align-items: center; gap: 10px; color: #475569; font-size: 0.95rem; margin-bottom: 8px; }
+        .detail-item i { width: 20px; color: #1e40af; }
+
+        .skills-section { margin: 15px 0; }
+        .skills-title { font-size: 0.9rem; color: #64748b; margin-bottom: 8px; }
+        .skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-tag {
+            padding: 4px 12px; background: #f1f5f9; border-radius: 999px;
+            font-size: 0.8rem; color: #475569;
+        }
+
+        .pricing {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0;
+        }
+        .price-item { text-align: center; padding: 8px; background: #f8fafc; border-radius: 8px; }
+        .price-label { font-size: 0.7rem; color: #64748b; margin-bottom: 4px; }
+        .price-value { font-weight: 600; color: #1e293b; }
+
+        .book-btn {
+            width: 100%; padding: 12px; background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white; border: none; border-radius: 10px; font-weight: 600;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .book-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(30,64,175,0.3); }
+
+        .no-providers {
+            text-align: center; padding: 60px; background: white; border-radius: 16px;
+        }
+        .footer {
+            text-align: center; padding: 30px; color: #64748b;
+            border-top: 1px solid #e2e8f0; margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-left">
+            <div style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;">
+                <img src="../images/logo.png" alt="CS" style="width: 250%; height: 180%; object-fit: contain;">
+            </div>
+            <span class="nav-title">Community Service</span>
+        </div>
+        <nav class="nav-links">
+            <a href="home.html" class="nav-link">Home</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="my-bookings.html" class="nav-link">My Bookings</a>
+            <div id="authSection"></div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="page-header">
+            <span class="category-badge" id="categoryBadge"></span>
+            <h1 class="page-title" id="pageTitle">Service Providers</h1>
+            <p class="page-subtitle" id="pageSubtitle"></p>
+        </div>
+
+        <div id="providersContainer">
+            <div style="text-align: center; padding: 50px;">Loading providers...</div>
+        </div>
+    </main>
+
+    <footer class="footer">© 2026 Community Service Portal. All rights reserved.</footer>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let currentUser = JSON.parse(localStorage.getItem('user')) || null;
+        let token = localStorage.getItem('token') || null;
+
+        function updateAuthUI() {
+            const authSection = document.getElementById('authSection');
+            if (currentUser && token) {
+                authSection.innerHTML = `
+                    <div class="profile-container">
+                        <button class="profile-btn" onclick="toggleProfileDropdown()">
+                            <div class="profile-avatar">${currentUser.name.charAt(0)}</div>
+                            <span class="profile-name">${currentUser.name.split(' ')[0]}</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="dropdown-item" onclick="window.location.href='profile.html'">Profile</div>
+                            <div class="dropdown-item" onclick="window.location.href='my-bookings.html'">Bookings</div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-item logout-item" onclick="handleLogout()">Logout</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                authSection.innerHTML = `<a href="login.html" style="color:#1e40af; font-weight:600;">Login</a>`;
+            }
+        }
+
+        function toggleProfileDropdown() {
+            document.getElementById('profileDropdown')?.classList.toggle('show');
+        }
+
+        document.addEventListener('click', function(e) {
+            const dd = document.getElementById('profileDropdown');
+            const btn = document.querySelector('.profile-btn');
+            if (dd && btn && !btn.contains(e.target) && !dd.contains(e.target)) {
+                dd.classList.remove('show');
+            }
+        });
+
+        function handleLogout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'home.html';
+        }
+
+        async function loadProviders() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('category') || 'Plumbing';
+            
+            document.getElementById('categoryBadge').textContent = category;
+            document.getElementById('pageTitle').textContent = `${category} Service Providers`;
+            document.getElementById('pageSubtitle').textContent = `Find trusted ${category.toLowerCase()} professionals near you`;
+
+            try {
+                const response = await fetch(`${API_URL}/client/providers/${category}`);
+                const data = await response.json();
+
+                const container = document.getElementById('providersContainer');
+
+                if (data.success && data.providers.length > 0) {
+                    container.innerHTML = `
+                        <div class="providers-grid">
+                            ${data.providers.map(p => `
+                                <div class="provider-card">
+                                    <div class="provider-header">
+                                        <div class="provider-avatar">${p.name.charAt(0)}</div>
+                                        <div class="provider-info">
+                                            <h3>${p.name}</h3>
+                                            <div class="provider-location"><i class="fas fa-map-marker-alt"></i> ${p.serviceArea}</div>
+                                        </div>
+                                    </div>
+                                    <div class="provider-details">
+                                        <div class="detail-item"><i class="fas fa-briefcase"></i> ${p.experience} years</div>
+                                        <div class="detail-item"><i class="fas fa-phone"></i> ${p.phone}</div>
+                                    </div>
+                                    <div class="skills-section">
+                                        <div class="skills-title">Skills</div>
+                                        <div class="skills-list">${p.skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}</div>
+                                    </div>
+                                    <div class="pricing">
+                                        <div class="price-item"><div class="price-label">Visit</div><div class="price-value">₹${p.pricing?.visitCharge || 300}</div></div>
+                                        <div class="price-item"><div class="price-label">Hourly</div><div class="price-value">₹${p.pricing?.hourlyRate || 400}</div></div>
+                                        <div class="price-item"><div class="price-label">Emergency</div><div class="price-value">₹${p.pricing?.emergencyCharge || 500}</div></div>
+                                    </div>
+                                    <button class="book-btn" onclick="window.location.href='provider-details.html?id=${p.id}&category=${category}'">
+                                        View Details & Book
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="no-providers">
+                            <i class="fas fa-tools"></i>
+                            <h3>No Providers Available</h3>
+                            <p>Check back later or try another category</p>
+                            <button onclick="window.location.href='services.html'" style="margin-top:20px; padding:10px 20px; background:#1e40af; color:white; border:none; border-radius:8px; cursor:pointer;">
+                                Browse Other Services
+                            </button>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading providers:', error);
+                document.getElementById('providersContainer').innerHTML = `
+                    <div class="no-providers">
+                        <i class="fas fa-exclamation-triangle" style="color:#dc2626;"></i>
+                        <h3>Error Loading Providers</h3>
+                        <p>Please try again later</p>
+                    </div>
+                `;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthUI();
+            loadProviders();
+        });
+    </script>
+</body>
+</html>

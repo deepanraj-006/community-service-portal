@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Client Home – Community Service Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f3f4f6;
+      color: #0f172a;
+    }
+
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px; background: #ffffff;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.08); z-index: 20;
+    }
+
+    .nav-left { display: flex; align-items: center; gap: 10px; }
+    .logo-square-small {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff; font-weight: 700; font-size: 0.9rem;
+    }
+    .nav-title { font-weight: 600; font-size: 0.98rem; color: #0f172a; }
+
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-link {
+      font-size: 0.9rem; color: #6b7280; text-decoration: none;
+      padding-bottom: 3px; border-bottom: 2px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    .nav-link:hover { color: #1f2937; }
+    .nav-link.active { color: #1d4ed8; border-color: #2563eb; font-weight: 600; }
+
+    /* Profile Dropdown */
+    .profile-container { position: relative; display: inline-block; }
+    .profile-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: #f1f5f9; border: none; padding: 6px 16px 6px 12px;
+      border-radius: 999px; cursor: pointer; transition: all 0.3s ease;
+    }
+    .profile-btn:hover { background: #e2e8f0; }
+    .profile-avatar {
+      width: 32px; height: 32px; background: linear-gradient(135deg, #1e40af, #3b82f6);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 600; font-size: 0.9rem;
+    }
+    .profile-name { font-weight: 500; color: #0f172a; font-size: 0.9rem; }
+
+    .profile-dropdown {
+      position: absolute; top: 50px; right: 0; background: white;
+      border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      width: 200px; display: none; z-index: 1000; overflow: hidden;
+    }
+    .profile-dropdown.show { display: block; }
+    .dropdown-item {
+      padding: 12px 16px; display: flex; align-items: center; gap: 10px;
+      color: #475569; font-size: 0.9rem; cursor: pointer; transition: all 0.2s ease;
+    }
+    .dropdown-item:hover { background: #f1f5f9; color: #1e40af; }
+    .dropdown-item i { width: 20px; color: #64748b; }
+    .dropdown-divider { height: 1px; background: #e2e8f0; margin: 4px 0; }
+    .logout-item { color: #ef4444; }
+    .logout-item i { color: #ef4444; }
+
+    .btn-google {
+      display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px;
+      background: #ffffff; color: #3c4043; border: 1px solid #dadce0;
+      border-radius: 999px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-google:hover { background-color: #f7f8f8; border-color: #d2e3fc; }
+
+    .page-wrapper { max-width: 1120px; margin: 0 auto; padding: 88px 16px 32px; }
+
+    .hero {
+      border-radius: 20px; padding: 28px 24px 30px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      box-shadow: 0 10px 26px rgba(15,23,42,0.16); margin-bottom: 30px;
+    }
+    .hero-title { font-size: 1.8rem; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
+    .hero-subtitle {
+      font-size: 0.96rem; color: #4b5563; max-width: 460px;
+      line-height: 1.55; margin-bottom: 18px;
+    }
+
+    .hero-search-row {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+    }
+    .hero-search-input {
+      flex: 1 1 220px; padding: 12px 16px; border-radius: 999px;
+      border: 1px solid #d1d5db; font-size: 0.95rem; outline: none;
+    }
+    .hero-search-input:focus {
+      border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+    }
+
+    .btn-primary {
+      border: none; border-radius: 999px; padding: 12px 24px;
+      background: #2563eb; color: #ffffff; font-size: 0.94rem;
+      font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+    .chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      border-radius: 999px; padding: 8px 16px; background: #ffffff;
+      border: 1px solid #e5e7eb; font-size: 0.9rem; color: #374151;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .chip:hover {
+      background: #eff6ff; box-shadow: 0 4px 10px rgba(148,163,184,0.35);
+      transform: translateY(-1px);
+    }
+
+    .section { margin-top: 30px; }
+    .section-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; }
+
+    .cards-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .info-card {
+      background: #ffffff; border-radius: 16px; padding: 20px;
+      box-shadow: 0 8px 20px rgba(148,163,184,0.35);
+    }
+    .info-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+    .info-card p { font-size: 0.9rem; color: #6b7280; line-height: 1.5; }
+
+    .provider-cta {
+      margin-top: 30px; padding: 24px; border-radius: 18px;
+      background: linear-gradient(135deg, #1e40af, #3b82f6); color: white;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
+    }
+    .provider-cta-text h2 { font-size: 1.2rem; margin-bottom: 4px; }
+    .provider-cta-text p { font-size: 0.95rem; opacity: 0.95; }
+    .btn-outline-light {
+      border-radius: 999px; border: 2px solid rgba(255,255,255,0.9);
+      padding: 10px 24px; background: transparent; color: white;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+
+    .footer {
+      margin-top: 28px; padding: 15px 20px; text-align: center;
+      background: #0f172a; color: #e5e7eb; font-size: 0.9rem; border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+<header class="navbar">
+  <div class="nav-left">
+    <div style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;">
+      <img src="../images/logo.png" alt="CS" style="width: 250%; height: 180%; object-fit: contain;">
+    </div>
+    <div class="nav-title">Community Service</div>
+  </div>
+  <nav class="nav-links">
+    <a href="home.html" class="nav-link active">Home</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="my-bookings.html" class="nav-link">My Bookings</a>
+    <div id="authSection"></div>
+  </nav>
+</header>
+
+  <main class="page-wrapper">
+    <section class="hero">
+      <h1 class="hero-title">Find Trusted Local Service Providers</h1>
+      <p class="hero-subtitle">Connect with verified plumbers, electricians, cleaners and more.</p>
+
+      <div class="hero-search-row">
+        <input type="text" id="serviceSearch" class="hero-search-input" placeholder="What service do you need? (e.g., Plumbing, Electrical)">
+        <button class="btn-primary" id="searchBtn">Search</button>
+      </div>
+
+      <div class="chips-row" id="servicesChips"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Why Choose Us?</h2>
+      <div class="cards-row">
+        <div class="info-card"><h3>Verified Professionals</h3><p>All service providers are verified for your safety.</p></div>
+        <div class="info-card"><h3>Quick Response</h3><p>Get connected to nearby professionals in minutes.</p></div>
+        <div class="info-card"><h3>Quality Guaranteed</h3><p>100% satisfaction guaranteed on all services.</p></div>
+      </div>
+    </section>
+
+    <section class="provider-cta">
+      <div class="provider-cta-text">
+        <h2>Are You a Service Provider?</h2>
+        <p>Join our network and grow your business.</p>
+      </div>
+      <button class="btn-outline-light" id="registerProviderBtn">Register as Provider</button>
+    </section>
+  </main>
+
+  <footer class="footer">Community Service Portal</footer>
+
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+    let currentUser = JSON.parse(localStorage.getItem('user')) || null;
+    let token = localStorage.getItem('token') || null;
+
+    // Available services (without Painting)
+    const availableServices = ['Plumbing', 'Electrical', 'AC Repair', 'Cleaning', 'Carpentry'];
+
+    // ========== AUTH UI FUNCTIONS ==========
+    function updateAuthUI() {
+      const authSection = document.getElementById('authSection');
+      if (currentUser && token) {
+        authSection.innerHTML = `
+          <div class="profile-container">
+            <button class="profile-btn" onclick="toggleProfileDropdown()">
+              <div class="profile-avatar">${currentUser.name.charAt(0)}</div>
+              <span class="profile-name">${currentUser.name.split(' ')[0]}</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="dropdown-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i> My Profile</div>
+              <div class="dropdown-item" onclick="window.location.href='my-bookings.html'"><i class="fas fa-calendar"></i> My Bookings</div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item logout-item" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+            </div>
+          </div>
+        `;
+      } else {
+        authSection.innerHTML = `<button class="btn-google" onclick="window.location.href='login.html'"><span>Get Started</span></button>`;
+      }
+    }
+
+    function toggleProfileDropdown() {
+      document.getElementById('profileDropdown')?.classList.toggle('show');
+    }
+
+    document.addEventListener('click', function(e) {
+      const dd = document.getElementById('profileDropdown');
+      const btn = document.querySelector('.profile-btn');
+      if (dd && btn && !btn.contains(e.target) && !dd.contains(e.target)) {
+        dd.classList.remove('show');
+      }
+    });
+
+    function handleLogout() {
+      if (confirm('Logout?')) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = 'home.html';
+      }
+    }
+
+    // ========== SEARCH FUNCTIONS ==========
+    
+    // Load chips
+    function loadChips() {
+      const chipsContainer = document.getElementById('servicesChips');
+      chipsContainer.innerHTML = availableServices.map(service => 
+        `<button class="chip" onclick="handleChipClick('${service}')">${service}</button>`
+      ).join('');
+    }
+
+    // Handle chip click
+    function handleChipClick(service) {
+      window.location.href = `providers.html?category=${encodeURIComponent(service)}`;
+    }
+
+    // SEARCH FUNCTION - DIRECT TO PROVIDERS PAGE
+    function performSearch() {
+      const searchInput = document.getElementById('serviceSearch');
+      const searchTerm = searchInput.value.trim();
+      
+      if (!searchTerm) {
+        alert('Please enter a service name');
+        searchInput.focus();
+        return;
+      }
+
+      // Check if service exists in availableServices (case insensitive)
+      const matchedService = availableServices.find(s => 
+        s.toLowerCase() === searchTerm.toLowerCase()
+      );
+
+      if (matchedService) {
+        // DIRECT REDIRECT to providers page
+        window.location.href = `providers.html?category=${encodeURIComponent(matchedService)}`;
+      } else {
+        // Show error with available services
+        alert(`❌ "${searchTerm}" is not available.\n\nAvailable services: ${availableServices.join(', ')}`);
+        searchInput.value = '';
+        searchInput.focus();
+      }
+    }
+
+    // ========== EVENT LISTENERS ==========
+    document.addEventListener('DOMContentLoaded', function() {
+      updateAuthUI();
+      loadChips();
+
+      // Search button click
+      const searchBtn = document.getElementById('searchBtn');
+      searchBtn.addEventListener('click', performSearch);
+
+      // Enter key in search input
+      const searchInput = document.getElementById('serviceSearch');
+      searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          performSearch();
+        }
+      });
+
+      // Register provider button
+      document.getElementById('registerProviderBtn').addEventListener('click', function() {
+        window.location.href = '../provider/register.html';
+      });
+    });
+  </script>
+</body>
+</html>

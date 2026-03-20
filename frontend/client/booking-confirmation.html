@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Booking Confirmed – Community Service Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0fdf4;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .confirmation-card {
+      max-width: 500px;
+      width: 100%;
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      text-align: center;
+      animation: slideUp 0.5s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    .success-icon i {
+      font-size: 40px;
+      color: #10b981;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .confirmation-message {
+      color: #64748b;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .booking-details-card {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .details-header {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .details-header i {
+      color: #10b981;
+    }
+
+    .detail-row {
+      display: flex;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .detail-icon {
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      color: #1e40af;
+    }
+
+    .detail-content {
+      flex: 1;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .detail-value {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .detail-value.large {
+      font-size: 18px;
+    }
+
+    .booking-id {
+      background: #1e40af;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-family: monospace;
+      display: inline-block;
+    }
+
+    .amount {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #1e40af;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(30,64,175,0.3);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .footer-note i {
+      color: #10b981;
+      margin-right: 5px;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid #e2e8f0;
+      border-top-color: #1e40af;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="confirmation-card">
+    <div class="success-icon">
+      <i class="fas fa-check-circle"></i>
+    </div>
+
+    <h1>Booking Confirmed! 🎉</h1>
+    <p class="confirmation-message">Your service has been successfully booked. You will receive a confirmation shortly.</p>
+
+    <div class="booking-details-card" id="bookingDetails">
+      <div style="text-align: center; padding: 20px;">
+        <div class="loading-spinner"></div>
+        <p style="margin-top: 10px; color: #64748b;">Loading booking details...</p>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn btn-primary" onclick="viewMyBookings()">
+        <i class="fas fa-eye"></i> View My Bookings
+      </button>
+      <button class="btn btn-secondary" onclick="goToDashboard()">
+        <i class="fas fa-home"></i> Go to Dashboard
+      </button>
+    </div>
+
+    <div class="footer-note">
+      <i class="fas fa-clock"></i> Free cancellation up to 24 hours before appointment
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+    const token = localStorage.getItem('token');
+
+    // Get booking ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const bookingId = urlParams.get('id');
+    const isViewMode = urlParams.get('view') === 'true';
+
+    function formatDate(dateString) {
+      if (!dateString) return 'Mar 18';
+      const date = new Date(dateString);
+      const options = { month: 'short', day: 'numeric' };
+      return date.toLocaleDateString('en-US', options);
+    }
+
+    async function loadBookingDetails() {
+      const container = document.getElementById('bookingDetails');
+      
+      try {
+        let bookingData;
+
+        // If in view mode, try to get from localStorage first
+        if (isViewMode) {
+          const storedBooking = localStorage.getItem('viewBooking');
+          if (storedBooking) {
+            bookingData = JSON.parse(storedBooking);
+          }
+        }
+
+        // If no stored data or not in view mode, fetch from API
+        if (!bookingData && bookingId && token) {
+          const response = await fetch(`${API_URL}/client/bookings/${bookingId}`, {
+            headers: {
+              'Authorization': `Bearer ${token}`
+            }
+          });
+          const data = await response.json();
+          
+          if (data.success) {
+            bookingData = data.booking;
+            // Store for future reference
+            localStorage.setItem('lastBooking', JSON.stringify(bookingData));
+          }
+        }
+
+        // If still no data, try lastBooking from localStorage
+        if (!bookingData) {
+          const lastBooking = localStorage.getItem('lastBooking');
+          if (lastBooking) {
+            bookingData = JSON.parse(lastBooking);
+          }
+        }
+
+        // Display booking details
+        if (bookingData) {
+          const displayBookingId = bookingData.bookingId || bookingId || 'N/A';
+          const service = bookingData.service || 'Service';
+          const provider = bookingData.providerName || bookingData.provider || 'Provider';
+          const date = bookingData.date ? formatDate(bookingData.date) : 'Mar 18';
+          const time = bookingData.time || '3:00 PM';
+          const amount = bookingData.estimatedAmount || bookingData.amount || 548;
+
+          container.innerHTML = `
+            <div class="details-header">
+              <i class="fas fa-receipt"></i> Booking Details
+            </div>
+            
+            <div class="detail-row">
+              <div class="detail-icon"><i class="fas fa-tag"></i></div>
+              <div class="detail-content">
+                <div class="detail-label">Booking ID</div>
+                <div class="detail-value"><span class="booking-id">#${displayBookingId}</span></div>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <div class="detail-icon"><i class="fas fa-wrench"></i></div>
+              <div class="detail-content">
+                <div class="detail-label">Service</div>
+                <div class="detail-value">${service}</div>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <div class="detail-icon"><i class="fas fa-user"></i></div>
+              <div class="detail-content">
+                <div class="detail-label">Provider</div>
+                <div class="detail-value">${provider}</div>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <div class="detail-icon"><i class="fas fa-calendar"></i></div>
+              <div class="detail-content">
+                <div class="detail-label">Date & Time</div>
+                <div class="detail-value">${date}, ${time}</div>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <div class="detail-icon"><i class="fas fa-credit-card"></i></div>
+              <div class="detail-content">
+                <div class="detail-label">Total Amount</div>
+                <div class="detail-value large amount">₹${amount}</div>
+              </div>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div style="text-align: center; padding: 20px; color: #64748b;">
+              <i class="fas fa-exclamation-circle" style="font-size: 40px; margin-bottom: 10px;"></i>
+              <p>Booking details not found.</p>
+            </div>
+          `;
+        }
+      } catch (error) {
+        console.error('Error loading booking:', error);
+        container.innerHTML = `
+          <div style="text-align: center; padding: 20px; color: #ef4444;">
+            <i class="fas fa-exclamation-circle" style="font-size: 40px; margin-bottom: 10px;"></i>
+            <p>Error loading booking details.</p>
+          </div>
+        `;
+      }
+    }
+
+    function viewMyBookings() {
+      window.location.href = 'my-bookings.html';
+    }
+
+    function goToDashboard() {
+      window.location.href = 'home.html';
+    }
+
+    // Load on page load
+    document.addEventListener('DOMContentLoaded', loadBookingDetails);
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Node modules
+**/node_modules/
+**/node_modules
+
+# Database
+**/database.sqlite
+**/*.sqlite
+**/*.sqlite3
+
+# Environment variables
+**/.env
+
+# Logs
+**/*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Test files
+**/test-*.js
+**/debug-*.js
+**/fix-*.js
+**/check-*.js
